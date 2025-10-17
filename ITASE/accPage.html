@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styleHomePage.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACC Info</title>
+</head>
+<body>
+    <nav id="navbar"></nav> 
+    
+    <script>
+    fetch("navbar.html")
+        .then(res => res.text())
+        .then(html => {
+        document.getElementById("navbar").outerHTML = html;
+        });
+    </script>
+
+    <nav id="header"></nav>
+
+    <script>
+    fetch("header.html")
+        .then(res => res.text())
+        .then(html => {
+        document.getElementById("header").outerHTML = html;
+        });
+    </script>
+
+    <div class="container" style="align-items: center; display: block; max-width: 800px; justify-content: center;">
+        <div style="display: flex; align-items: center; margin: 20px 0;">
+            <img src="./asset/acc icon.png" alt="your acc icon" class="accIcon accIconBig" >
+            <h1 style="margin-left: 20px; color: #e8dbbc;">Username</h1>
+        </div>
+        <div style="max-width: 700px;">
+            <p style="color: white;" class="p-accPage">Lrem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis,</p>
+        </div>
+            <a href="profile.html"> <button class="editButton add">Add profile</button></a>
+            <a href="editProfile.html"> <button class="editButton edit">Edit profile</button></a>
+        <hr style="margin: 20px 0; color: #3c4a4d;">
+        <div class="feedCard">
+            <div class="postContent">
+                <h2 style="margin: 10px 0;">Judul Postingan</h2>
+                <p style="max-width: 750px;">Ini adalah isi dari postingan. Bisa berupa teks panjang yang menjelaskan sesuatu secara detail. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                <div class="postImg">
+                    <img src="https://images.pexels.com/photos/842711/pexels-photo-842711.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="">
+                </div>
+                <div class="postLikeWrapper">
+                    <button class="likeButton" onclick="toggleLike(this)">
+                        <i class="fa-regular fa-heart"></i> <span class="likeText">Like</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="mobileNav">
+        <a href="./homePage.html"><i class="fa-solid fa-house"></i></a>
+        <a href="./post.html"><i class="fa-solid fa-square-plus"></i></a>
+        <a href="#"><i class="fa-solid fa-language"></i></a>
+        <a href="./accPage.html"><i class="fa-solid fa-user"></i></a>
+    </div>
+    <div id="bottomNav"></div>
+
+    <script>
+    fetch("bottomNav.html")
+    .then(res => res.text())
+    .then(html => {
+        document.getElementById("bottomNav").outerHTML = html;
+
+        
+        const currentPage = window.location.pathname.split("/").pop().replace(".html", "");
+        document.querySelectorAll(".mobileBottomNav .nav-item").forEach(item => {
+            if (item.getAttribute("data-tab") === currentPage) {
+                item.classList.add("active");
+            }
+        });
+    });
+    </script>
+    <script>
+        function toggleLike(btn) {
+            btn.classList.toggle("liked");
+
+            const icon = btn.querySelector("i");
+            const text = btn.querySelector(".likeText");
+
+            if (btn.classList.contains("liked")) {
+                icon.className = "fa-solid fa-heart";
+                text.textContent = "Liked (1)"; 
+            } else {
+                icon.className = "fa-regular fa-heart"; 
+                text.textContent = "Like";
+            }
+        }
+    </script>
+    <div id="modalOverlay" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="modalContent">Loading...</div>
+        </div>
+    </div>
+
+    <script>
+        function openPostModal() {
+            
+            document.getElementById("modalOverlay").style.display = "flex";
+
+            
+            fetch("post.html")
+                .then(res => res.text())
+                .then(html => {
+                    document.getElementById("modalContent").innerHTML = html;
+                });
+        }
+
+        function closeModal() {
+            document.getElementById("modalOverlay").style.display = "none";
+        }
+        document.getElementById("modalOverlay").addEventListener("click", function(e) {
+            if (!e.target.closest(".modal-box")) {
+                closeModal();
+            }
+        });
+    </script>
+    <script>
+        function toggleAccountMenu(e) {
+            const menu = document.getElementById("accountMenu");
+            const rect = e.target.getBoundingClientRect();
+
+            menu.style.display = menu.style.display === "block" ? "none" : "block";
+            menu.style.position = "fixed";
+            menu.style.top = rect.bottom + "px";
+            menu.style.left = rect.left - 50 + "px"; /* geser sedikit agar lebih center */
+        }
+
+        // Tutup jika klik area lain
+        document.addEventListener("click", function(e) {
+            const menu = document.getElementById("accountMenu");
+            if (!e.target.closest(".accIcon") && !e.target.closest(".account-menu")) {
+                menu.style.display = "none";
+            }
+        });
+    </script>
+
+    <script>
+        function openMobileAccountMenu(event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const menu = document.getElementById("mobileAccountMenu");
+            const icon = event.currentTarget.querySelector("img");
+            const rect = icon.getBoundingClientRect();
+
+            // ✅ Posisi popover tepat di atas icon
+            menu.style.position = "fixed";
+            menu.style.left = (rect.left - 100)+"px";
+            menu.style.top = (rect.top - 100) + "px";
+            menu.style.display = "block";
+
+            // ✅ Klik luar → tutup
+            document.addEventListener("click", function close(e) {
+                if (!e.target.closest("#mobileAccountMenu") && !e.target.closest(".nav-item")) {
+                    menu.style.display = "none";
+                    document.removeEventListener("click", close);
+                }
+            });
+        }
+    </script>
+
+    <div id="footer"></div>
+
+    <script>
+    fetch("footer.html")
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById("footer").outerHTML = html;
+        });
+    </script>
+</body>
+</html>

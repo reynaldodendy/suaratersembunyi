@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Suara Tersembunyi</title>
+    <link rel="stylesheet" href="styleHomePage.css">
+</head>
+<body>
+    <nav id="navbar"></nav> 
+    
+    <script>
+    fetch("navbar.html")
+        .then(res => res.text())
+        .then(html => {
+        document.getElementById("navbar").outerHTML = html;
+        });
+    </script>
+
+    <nav id="header"></nav>
+
+    <script>
+    fetch("header.html")
+        .then(res => res.text())
+        .then(html => {
+        document.getElementById("header").outerHTML = html;
+        });
+    </script>
+
+    
+    <div class="about-container">
+        <h1 class="about-title">Tentang Suara Tersembunyi</h1>
+
+        <p class="about-text">
+            Suara Tersembunyi lahir dari satu pemikiran sederhana: banyak orang punya cerita,
+            tapi tidak semua punya tempat untuk menceritakannya. Di sini, setiap kata adalah
+            langkah kecil untuk saling memahami dan melihat dunia dari sudut pandang yang berbeda.
+        </p>
+
+        <p class="about-text">
+            Kami percaya, bahkan suara yang pelan pun bisa berarti. Tidak harus lantang untuk
+            berdampak — kadang, cerita sederhana dari seseorang bisa menyentuh jauh lebih
+            dalam daripada seribu pidato.
+        </p>
+
+        <h2 class="about-section-title">Kenapa Suara Itu Penting?</h2>
+        <p class="about-text">
+            Karena manusia butuh ruang untuk didengar. Di luar sana, mungkin tak ada yang
+            peduli... tapi di sini, ada yang membaca, ada yang merasa, dan mungkin—ada yang
+            ikut menguatkan.
+        </p>
+
+        <h2 class="about-section-title">Misi Kami</h2>
+        <ul class="about-list">
+            <li>Menciptakan ruang aman untuk berbagi cerita dan pengalaman.</li>
+            <li>Menjadi jembatan antar suara dari berbagai daerah dan latar belakang.</li>
+            <li>Menunjukkan bahwa kita tidak benar-benar berjalan sendirian.</li>
+        </ul>
+
+        <p class="about-text">
+            Jika kamu sedang membawa banyak hal sendirian—ingat ini: kamu tidak sendirian
+            di sini. Tulis, bagikan, atau sekadar baca. Tidak apa-apa jika kamu belum siap
+            bicara. Kadang, diam pun bisa jadi bagian dari perjalanan untuk pulih.
+        </p>
+
+        <a href="homePage.html" class="about-back">← Kembali ke Beranda</a>
+    </div>
+    <div id="bottomNav"></div>
+
+    <script>
+    fetch("bottomNav.html")
+    .then(res => res.text())
+    .then(html => {
+        document.getElementById("bottomNav").outerHTML = html;
+
+        
+        const currentPage = window.location.pathname.split("/").pop().replace(".html", "");
+        document.querySelectorAll(".mobileBottomNav .nav-item").forEach(item => {
+            if (item.getAttribute("data-tab") === currentPage) {
+                item.classList.add("active");
+            }
+        });
+    });
+    </script>
+    <div id="modalOverlay" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="modalContent">Loading...</div>
+        </div>
+    </div>
+
+    <script>
+        function openPostModal() {
+            
+            document.getElementById("modalOverlay").style.display = "flex";
+
+            fetch("post.html")
+                .then(res => res.text())
+                .then(html => {
+                    document.getElementById("modalContent").innerHTML = html;
+                });
+        }
+
+        function closeModal() {
+            document.getElementById("modalOverlay").style.display = "none";
+        }
+        document.getElementById("modalOverlay").addEventListener("click", function(e) {
+            if (!e.target.closest(".modal-box")) {
+                closeModal();
+            }
+        });
+    </script>
+    <script>
+        function toggleAccountMenu(e) {
+            const menu = document.getElementById("accountMenu");
+            const rect = e.target.getBoundingClientRect();
+
+            menu.style.display = menu.style.display === "block" ? "none" : "block";
+            menu.style.position = "fixed";
+            menu.style.top = rect.bottom + "px";
+            menu.style.left = rect.left - 50 + "px"; /* geser sedikit agar lebih center */
+        }
+
+        // Tutup jika klik area lain
+        document.addEventListener("click", function(e) {
+            const menu = document.getElementById("accountMenu");
+            if (!e.target.closest(".accIcon") && !e.target.closest(".account-menu")) {
+                menu.style.display = "none";
+            }
+        });
+    </script>
+    <script>
+        function openMobileAccountMenu(event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const menu = document.getElementById("mobileAccountMenu");
+            const icon = event.currentTarget.querySelector("img");
+            const rect = icon.getBoundingClientRect();
+
+            // ✅ Posisi popover tepat di atas icon
+            menu.style.position = "fixed";
+            menu.style.left = (rect.left - 100)+"px";
+            menu.style.top = (rect.top - 100) + "px";
+            menu.style.display = "block";
+
+            // ✅ Klik luar → tutup
+            document.addEventListener("click", function close(e) {
+                if (!e.target.closest("#mobileAccountMenu") && !e.target.closest(".nav-item")) {
+                    menu.style.display = "none";
+                    document.removeEventListener("click", close);
+                }
+            });
+        }
+    </script>
+    <div id="footer"></div>
+
+    <script>
+    fetch("footer.html")
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById("footer").outerHTML = html;
+        });
+    </script>
+</body>
+</html>

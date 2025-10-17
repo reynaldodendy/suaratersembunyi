@@ -1,0 +1,53 @@
+<div id="navbar">
+    <div class="space"></div>
+    <div id="mainNavbar">
+        <a href="./homePage.html">
+            <img src="./asset/Logo.png" alt="logo" id="logo">
+        </a>
+        <ul class="navMenu">
+            <li>
+                <a href="#" style="display: flex; flex-direction: column; align-items: center; text-decoration: none;">
+                    <img src="./asset/story-icon.png" alt="" class="navbarIcon">
+                    <p>Kisah</p>
+                </a>
+            </li>
+            <li>
+                <a href="#" style="display: flex; flex-direction: column; align-items: center; text-decoration: none;">
+                    <img src="./asset/vtextwall-icon.png" alt="" class="navbarIcon">
+                    <p>Skill</p>
+                </a>
+            </li>
+            <li>
+                <a href="#" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; width: 110px; text-align: center;">
+                    <img src="./asset/impact-icon.png" alt="" class="navbarIcon">
+                    <p>Peta Aktivitas</p>
+                </a>
+            </li>
+        </ul>
+        <form class="searchForm">
+            <input type="text" placeholder="Cari sesuatu..." class="search-input" id="searchBar">
+        </form>
+        <div style="display: flex; align-items: center;" class="div-navbarKanan">
+            <div style="display: flex; flex-direction: column; align-items: center; width: 70px;">
+                <div class="postWrapper">
+                    <button id="addPostButton" type="button" onclick="openPostModal()">+</button>
+                </div>
+                <p>Add Post</p>
+            </div>
+            
+            <!-- Trigger -->
+            <a onclick="toggleAccountMenu(event)" style="cursor: pointer; margin-left: 20px;">
+                <img src="./asset/acc icon.png" alt="" class="accIcon" style="margin: auto;">
+                <p>Account</p>
+            </a>
+
+            <!-- Mini Account Dropdown -->
+            <div id="accountMenu" class="account-menu" style="display: none;">
+                <a href="accPage.html" class="account-item">👤 My Account</a>
+                <a href="logout.php" class="account-item">🚪 Logout</a>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+</div>
+

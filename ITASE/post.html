@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styleHomePage.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACC Info</title>
+</head>
+<body>
+    <div class="container">
+        <div class="containerPost">
+            <div class="containerPost2">
+                <h2 class="postTitleHeader">Buat Postingan Baru</h2>
+
+                <form action="" class="postForm" enctype="multipart/form-data">
+                    <label for="title">Judul:</label>
+                    <input type="text" id="title" name="title" placeholder="Masukkan judul..." class="input">
+
+                    <label for="description">Deskripsi:</label>
+                    <textarea id="description" name="content" placeholder="Tulis deskripsi postingan..." class="input bio"></textarea>
+
+                    <label for="category">Kategori:</label>
+                    <select id="category" name="category" class="input">
+                        <option value="">-- Pilih kategori --</option>
+                        <option value="Edukasi">Edukasi</option>
+                        <option value="Ekonomi">Ekonomi</option>
+                        <option value="Kesehatan">Kesehatan</option>
+                        <option value="Lain-lain">Lain-lain</option>
+                    </select>
+
+                    <label for="tipe">Tipe Post:</label>
+                    <select id="tipe" name="tipe" class="input">
+                        <option value="">-- Pilih tipe --</option>
+                        <option value="Cerita">Cerita</option>
+                        <option value="Pertanyaan">Pertanyaan</option>
+                    </select>
+
+                    <label for="location">Lokasi (Provinsi):</label>
+                    <select id="location" name="location" class="input">
+                        <option value="">-- Pilih Provinsi --</option>
+                        <option value="Aceh">Aceh</option>
+                        <option value="Jawa Barat">Jawa Barat</option>
+                        <option value="DKI Jakarta">DKI Jakarta</option>
+                        <option value="Jawa Timur">Jawa Timur</option>
+                        <option value="Bali">Bali</option>
+                        <option value="Papua">Papua</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+
+                    <label for="image">Upload Gambar (Opsional):</label>
+                    <input type="file" id="image" name="image" class="input" accept="image/*">
+                </form>
+
+                <button class="postButton">Post</button>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="mobileNav">
+        <a href="./homePage.html"><i class="fa-solid fa-house"></i></a>
+        <a href="./post.html"><i class="fa-solid fa-square-plus"></i></a>
+        <a href="#"><i class="fa-solid fa-language"></i></a>
+        <a href="./accPage.html"><i class="fa-solid fa-user"></i></a>
+    </div>
+    <div id="footer"></div>
+
+    <script>
+    fetch("footer.html")
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById("footer").outerHTML = html;
+        });
+    </script>
+</body>
+</html>

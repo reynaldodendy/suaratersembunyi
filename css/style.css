@@ -1,0 +1,189 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #7d8e95;
+  margin: 0;
+  padding: 0;
+}
+
+#navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #344648;
+}
+
+.space {
+  max-width: 5%;
+  min-width: 0px;
+}
+
+#logo {
+  width: 100px;
+  margin: 10px;
+}
+
+#mainNavbar {
+  display: flex;
+  align-items: center;
+  min-width: 70%;
+  max-width: 90%;
+  justify-content: space-between;
+  padding-top: 10px;
+}
+
+.navMenu {
+  display: flex;
+  list-style-type: none;
+}
+
+.navMenu li {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.navMenu li a {
+  text-decoration: none;
+}
+
+.navMenu li p {
+  color: #e8dbbc;
+  margin-bottom: 15px;
+}
+
+.navbarIcon {
+  width: 40px;
+  margin: 0;
+  margin-bottom: -5px;
+}
+
+.searchForm {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  max-width: 350px;
+  min-width: 100px;
+  margin-left: 30px;
+}
+
+#searchBar {
+  border-radius: 10px;
+  flex: 1;
+  width: 70%;
+  min-width: 50px;
+  max-width: 350px; /* Biar input menyesuaikan ruang */
+  height: 30px;
+  padding: 5px;
+}
+
+.accIcon {
+  border-radius: 50%;
+  height: 40px;
+  width: 40px;
+  margin-left: 20px;
+}
+
+#addPostButton {
+  border-radius: 50%;
+  height: 40px;
+  width: 40px;
+  margin-left: 20px;
+  font-size: 24px;
+}
+
+.postWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+#addPostButton {
+  border-radius: 50%;
+  height: 40px;
+  width: 40px;
+  margin-left: 20px;
+  font-size: 24px;
+  border: none;
+  background-color: #e8dbbc;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#addPostButton:hover {
+  background-color: #d1c3a3;
+  transform: scale(1.05);
+}
+
+.postDropdown {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  min-width: 170px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.postDropdown.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.dropdownItem {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.dropdownItem:hover {
+  background-color: #f0f0f0;
+}
+
+.postDropdown {
+  z-index: 1000;
+}
+
+.languageIcon {
+  border-radius: 50%;
+  width: 70px;
+  aspect-ratio: 1/1;
+}
+
+.kanan {
+  float: right;
+}
+
+.kiri {
+  float: left;
+}
+
+.kosong {
+  width: 15%;
+  min-width: 80px;
+  color: #7d8e95;
+  height: 100%;
+  min-height: 100vh; /* Biar minimal setinggi layar, tapi tetap ikut konten kalau lebih panjang */
+  height: auto;
+}
+
+.pantek {
+  flex: 1; /* ✅ otomatis isi ruang tengah */
+  color: white;
+  padding: 20px;
+  min-height: 100vh;
+}
